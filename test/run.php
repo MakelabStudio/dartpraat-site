@@ -98,7 +98,7 @@ check('url: javascript: geweigerd', Feed::url('javascript:alert(1)') === '' && F
 $bad = false;
 try {
     Feed::parsePodcast('<html><body>Onderhoud</body>');
-} catch (RuntimeException $e) {
+} catch (RuntimeException) {
     $bad = true;
 }
 check('feed: geen RSS → exception (oude cache blijft)', $bad);
@@ -128,10 +128,10 @@ function renderWith(string $feedXml, string $ytXml, ?string $cache = null): arra
     require dirname(__DIR__) . '/public/_app/template.php';
     $html = (string) ob_get_clean();
     putenv('PODSITE_CACHE_DIR');
-    return [$html, $cache, $v];
+    return [$html, $cache];
 }
 
-[$html, $cache, $v] = renderWith($fixtureFeed, $fixtureYt);
+[$html, $cache] = renderWith($fixtureFeed, $fixtureYt);
 check('render: hero = nieuwste (Gian van Veen)', (bool) preg_match('~<h1 id="h-new">Gian van Veen<span class="sub">over Winmau~', $html));
 check('render: 6 recente afleveringen', substr_count($html, 'class="ep"') === 6, (string) substr_count($html, 'class="ep"'));
 check('render: lokale thumbnail (img.php), geen hotlink', str_contains($html, 'img.php?v=okvES8MG7QE') && !str_contains($html, 'ytimg.com'));
@@ -287,7 +287,7 @@ file_put_contents("$feedDir/mode", 'ok');
 [$st] = http($sitePort, '/refresh.php');
 check('refresh.php: alleen POST', $st === 405);
 
-[$st, $body, , $hdrs] = http($sitePort, '/status.json');
+[$st, $body] = http($sitePort, '/status.json');
 $s = json_decode($body, true);
 check('status.json: velden', $st === 200 && isset($s['ok'], $s['latest']['code'], $s['cache_age_s'], $s['ttl_s']) && array_key_exists('last_error', $s));
 [$st, $body] = http($sitePort, '/sitemap.xml');
