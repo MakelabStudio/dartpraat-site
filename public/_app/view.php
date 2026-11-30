@@ -79,7 +79,6 @@ final class View
             'tokens' => $tokens,
             'jsonld' => self::jsonLd($app, $hero ? array_merge([$hero], $recent) : []),
             'og_image' => $hero && $hero['has_thumb'] ? self::thumbUrl($hero['video'], 960, true, $app) : null,
-            'feed_ok' => $hero !== null,
         ];
     }
 

@@ -57,7 +57,7 @@ final class App
             try {
                 $this->refresher()->run(true, false);
                 $this->thumbsPending = true;
-            } catch (\Throwable $e) {
+            } catch (\Throwable) {
                 // cache niet schrijfbaar: pagina toont de vaste inhoud zonder afleveringen
             }
             $feed = $this->store->read('feed');
