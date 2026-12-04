@@ -78,7 +78,7 @@
     "title": "Doe",
     "em": "mee",
     "cards": [
-      { "tag": "WK Darts · Scorito", "title": "Dartpraat-poule", "text": "Voorspel de WK-uitslagen tegen de andere luisteraars van Dartpraat.", "cta": "Doe mee", "url": "https://www.scorito.com/subleague/1005350/wk-darts-2026/dartpraat-podcast/1bf71993-3b34-4883-bb9c-344e4337e452" },
+      { "tag": "WK Darts · Scorito", "title": "Dartpraat-poule", "text": "Voorspel de WK-uitslagen tegen de andere luisteraars van Dartpraat.", "cta": "Doe mee", "url": "https://www.scorito.com/subleague/1340735/wk-darts-2027/dartpraat/3fbf78ec-0b3f-4a6a-8020-7224a621eb5e" },
       { "tag": "Partner · Dartshop", "title": "PremiumDartshop", "text": "Darts, flights, shafts en accessoires bij de dartshop achter Dartpraat.", "cta": "Naar de shop", "url": "https://premiumdartshop.nl/" },
       { "style": "discord", "icon": "discord", "title": "Discord", "text": "Napraten over de aflevering en de wedstrijden van vanavond.", "cta": "Join de Discord", "url": "https://discord.gg/sfBd2WVgDR" }
     ]
